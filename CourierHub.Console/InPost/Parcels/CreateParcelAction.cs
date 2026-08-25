@@ -1,4 +1,5 @@
-﻿using CourierHub.Console.Utils;
+﻿using CourierHub.Console.Shared;
+using CourierHub.Console.Utils;
 using CourierHub.InPost;
 using CourierHub.InPost.Client.Models.Common;
 using CourierHub.InPost.Client.Models.Common.Requests;
@@ -9,9 +10,9 @@ using System.Text;
 
 namespace CourierHub.Console.InPost.Parcels;
 
-internal class CreateParcelAction
+public class CreateParcelAction : IAction
 {
-    public static async Task RunAsync(InPostCourierProvider provider)
+    public static async Task RunActionAsync(InPostCourierProvider provider)
     {
         var request = new CreateParcelRequest
         {
@@ -85,7 +86,7 @@ internal class CreateParcelAction
             var parcel = request.Parcels[i];
 
             if (parcel.Dimensions is not null && parcel.Weight is not null)
-                ConsoleUtils.PrintStep($"Parcel {i + 1}", $"Dimensions: {parcel.Dimensions.Length}x{parcel.Dimensions.Width}x{parcel.Dimensions.Height} {parcel.Dimensions.Unit}, Weight: {parcel.Weight.Amount} {parcel.Weight.Unit}, Non-standard: {parcel.IsNonStandard}");
+                ConsoleUtils.PrintStep($"Parcel {i + 1}", $"Dimensions: {parcel.Dimensions.Length}x{parcel.Dimensions.Width}x{parcel.Dimensions.Height} {parcel.Dimensions.Unit}, Weight: {parcel.Weight.Amount} {parcel.Weight.Unit}");
 
             if (parcel.Template is not null)
                 ConsoleUtils.PrintStep($"Parcel {i + 1}", $"Template: {parcel.Template}");
@@ -110,17 +111,7 @@ internal class CreateParcelAction
         }
         else
         {
-            ConsoleUtils.PrintSectionLine("Error");
-            for (int i = 0; i < response.Errors.Count; i++)
-            {
-                var e = response.Errors[i];
-                ConsoleUtils.PrintStep("Title", e.Title);
-                ConsoleUtils.PrintStep("Code", e.Code);
-                ConsoleUtils.PrintStep("Description", e.Description);
-                if (i < response.Errors.Count - 1) System.Console.WriteLine();
-            }
-            System.Console.WriteLine();
-            ConsoleUtils.PrintError("Failed to create parcel.");
+            ConsoleUtils.PrintErrors(response.Errors);
         }
 
         System.Console.WriteLine();

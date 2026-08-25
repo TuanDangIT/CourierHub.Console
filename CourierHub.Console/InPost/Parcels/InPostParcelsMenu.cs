@@ -1,4 +1,5 @@
-﻿using CourierHub.Console.Utils;
+﻿using CourierHub.Console.Shared;
+using CourierHub.Console.Utils;
 using CourierHub.InPost;
 using System;
 using System.Collections.Generic;
@@ -6,9 +7,9 @@ using System.Text;
 
 namespace CourierHub.Console.InPost.Parcels;
 
-internal class InPostParcelsMenu
+public class InPostParcelsMenu : IMenu
 {
-    public static async Task RunAsync(InPostCourierProvider provider)
+    public static async Task RunMenuAsync(InPostCourierProvider provider)
     {
         while (true)
         {
@@ -17,18 +18,20 @@ internal class InPostParcelsMenu
             ConsoleUtils.PrintMenuItem("2", "Get label (PDF)");
             ConsoleUtils.PrintMenuItem("3", "Pay for parcel", "coming soon");
             ConsoleUtils.PrintMenuItem("4", "List parcels", "coming soon");
-            ConsoleUtils.PrintMenuItem("5", "Create batch parcels", "coming soon");
-            ConsoleUtils.PrintMenuItem("6", "List batch parcels", "coming soon");
+            ConsoleUtils.PrintMenuItem("5", "Get parcel");
+            ConsoleUtils.PrintMenuItem("6", "Create parcel batch", "coming soon");
+            ConsoleUtils.PrintMenuItem("7", "Get parcel batch", "coming soon");
             ConsoleUtils.PrintMenuItem("0", "Back");
 
             switch (ConsoleUtils.ReadChoice())
             {
-                case "1": await CreateParcelAction.RunAsync(provider); break;
-                case "2": await GetLabelAction.RunAsync(provider); break;
-                case "3":
-                case "4":
-                case "5":
+                case "1": await CreateParcelAction.RunActionAsync(provider); break;
+                case "2": await GetLabelAction.RunActionAsync(provider); break;
+                case "3": ConsoleUtils.PrintComingSoon(); break;
+                case "4": ConsoleUtils.PrintComingSoon(); break;
+                case "5": await GetParcelAction.RunActionAsync(provider); break;
                 case "6": ConsoleUtils.PrintComingSoon(); break;
+                case "7": ConsoleUtils.PrintComingSoon(); break;
                 case "0": return;
                 default: ConsoleUtils.PrintError("Unknown option."); break;
             }

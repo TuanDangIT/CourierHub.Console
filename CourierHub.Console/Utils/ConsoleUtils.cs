@@ -1,10 +1,11 @@
-﻿using System;
+﻿using CourierHub.Core.Errors;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace CourierHub.Console.Utils;
 
-internal class ConsoleUtils
+public class ConsoleUtils
 {
     public static void PrintBanner()
     {
@@ -70,7 +71,7 @@ internal class ConsoleUtils
     public static void PrintStep(string label, string value)
     {
         System.Console.ForegroundColor = ConsoleColor.DarkGray;
-        System.Console.Write($"  ▸ {label,-14}");
+        System.Console.Write($"  ▸ {label, -20}");
         System.Console.ForegroundColor = ConsoleColor.Cyan;
         System.Console.WriteLine(value);
         System.Console.ResetColor();
@@ -111,5 +112,20 @@ internal class ConsoleUtils
         var choice = System.Console.ReadLine()?.Trim();
         System.Console.WriteLine();
         return choice;
+    }
+
+    public static void PrintErrors(IReadOnlyList<Error> errors)
+    {
+        PrintSectionLine("Error");
+        for (int i = 0; i < errors.Count; i++)
+        {
+            var error = errors[i];
+            if (error.Title is not null) PrintStep("Title", error.Title);
+            PrintStep("Code", error.Code);
+            if (error.Description is not null) PrintStep("Description", error.Description);
+            if (i < errors.Count - 1) System.Console.WriteLine();
+        }
+        System.Console.WriteLine();
+        PrintError("Operation failed.");
     }
 }

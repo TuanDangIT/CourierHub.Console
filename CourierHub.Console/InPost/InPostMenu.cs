@@ -1,4 +1,5 @@
 ﻿using CourierHub.Console.InPost.Parcels;
+using CourierHub.Console.Shared;
 using CourierHub.Console.Utils;
 using CourierHub.Core.Http;
 using CourierHub.InPost;
@@ -10,9 +11,9 @@ using System.Text;
 
 namespace CourierHub.Console.InPost;
 
-internal class InPostMenu
+public class InPostMenu : IMenu
 {
-    public static async Task RunAsync(InPostCourierProvider inPostCourierProvider)
+    public static async Task RunMenuAsync(InPostCourierProvider inPostCourierProvider)
     {
         while (true)
         {
@@ -24,7 +25,7 @@ internal class InPostMenu
 
             switch (ConsoleUtils.ReadChoice())
             {
-                case "1": await InPostParcelsMenu.RunAsync(inPostCourierProvider); break;
+                case "1": await InPostParcelsMenu.RunMenuAsync(inPostCourierProvider); break;
                 case "2":
                 case "3": ConsoleUtils.PrintComingSoon(); break;
                 case "0": return;

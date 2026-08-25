@@ -10,7 +10,7 @@ using CourierHub.Dpd.Configurations;
 
 namespace CourierHub.Console.Shared;
 
-internal sealed class CourierProviders
+public class CourierProviders
 {
     public InPostCourierProvider InPost { get; }
     public DpdCourierProvider Dpd { get; }

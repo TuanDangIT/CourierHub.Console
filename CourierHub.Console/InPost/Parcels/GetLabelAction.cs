@@ -1,4 +1,5 @@
-﻿using CourierHub.Console.Utils;
+﻿using CourierHub.Console.Shared;
+using CourierHub.Console.Utils;
 using CourierHub.InPost;
 using CourierHub.InPost.Client.Models.Requests;
 using System;
@@ -7,13 +8,13 @@ using System.Text;
 
 namespace CourierHub.Console.InPost.Parcels;
 
-internal class GetLabelAction
+public class GetLabelAction : IAction
 {
     private const string LabelsFolder = "Labels";
 
-    public static async Task RunAsync(InPostCourierProvider provider)
+    public static async Task RunActionAsync(InPostCourierProvider provider)
     {
-        var shipmentId = ReadShipmentId();
+        var shipmentId = InPostConsoleUtils.ReadShipmentId();
         if (shipmentId is null) return;
 
         var request = new GetLabelRequest
@@ -45,39 +46,10 @@ internal class GetLabelAction
         }
         else
         {
-            ConsoleUtils.PrintSectionLine("Error");
-            for (int i = 0; i < response.Errors.Count; i++)
-            {
-                var e = response.Errors[i];
-                ConsoleUtils.PrintStep("Title", e.Title);
-                ConsoleUtils.PrintStep("Code", e.Code);
-                ConsoleUtils.PrintStep("Description", e.Description);
-                if (i < response.Errors.Count - 1) System.Console.WriteLine();
-            }
-            System.Console.WriteLine();
-            ConsoleUtils.PrintError("Failed to download label.");
+            ConsoleUtils.PrintErrors(response.Errors);
         }
 
         System.Console.WriteLine();
-    }
-
-    private static string? ReadShipmentId()
-    {
-        while (true)
-        {
-            System.Console.ForegroundColor = ConsoleColor.DarkGray;
-            System.Console.Write("  Shipment ID: ");
-            System.Console.ResetColor();
-
-            var input = System.Console.ReadLine()?.Trim();
-            System.Console.WriteLine();
-
-            if (!string.IsNullOrEmpty(input))
-                return input;
-
-            ConsoleUtils.PrintError("Shipment ID cannot be empty. Try again or press Ctrl+C to cancel.");
-            System.Console.WriteLine();
-        }
     }
 
     private static string SaveLabel(string shipmentId, byte[] pdfBytes)
