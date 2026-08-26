@@ -15,9 +15,15 @@ public class GetParcelAction : IAction
         var shipmentId = InPostConsoleUtils.ReadShipmentId();
         if (shipmentId is null) return;
 
+        if (!int.TryParse(shipmentId, out int shipmentIdAsInt))
+        {
+            ConsoleUtils.PrintError("Shipment must be of type integer.");
+            return;
+        }
+
         var request = new GetParcelsRequest()
         {
-            Ids = [int.Parse(shipmentId)]
+            Ids = [shipmentIdAsInt]
         };
 
         ConsoleUtils.PrintSectionLine("Request payload");
@@ -31,17 +37,24 @@ public class GetParcelAction : IAction
 
         if (response.IsSuccess)
         {
-            ConsoleUtils.PrintSectionLine("Response");
-            ConsoleUtils.PrintStep("Href", response.Value.Items[0].Href);
-            ConsoleUtils.PrintStep("Id", response.Value.Items[0].Id.ToString());
-            ConsoleUtils.PrintStep("Status", response.Value.Items[0].Status);
-            if (response.Value.Items[0].TrackingNumber is not null) ConsoleUtils.PrintStep("Tracking number", response.Value.Items[0].TrackingNumber!);
-            ConsoleUtils.PrintStep("Service", response.Value.Items[0].Service);
-            if (response.Value.Items[0].Reference is not null)  ConsoleUtils.PrintStep("Reference", response.Value.Items[0].Reference!);
-            if (response.Value.Items[0].Comments is not null)  ConsoleUtils.PrintStep("Comments", response.Value.Items[0].Comments!);
-            if (response.Value.Items[0].Mpk is not null)  ConsoleUtils.PrintStep("Mpk", response.Value.Items[0].Mpk!);
-            System.Console.WriteLine();
-            ConsoleUtils.PrintOk("Parcel downloaded successfully.");
+            if (response.Value.Items.Count > 0)
+            {
+                ConsoleUtils.PrintSectionLine("Response");
+                ConsoleUtils.PrintStep("Href", response.Value.Items[0].Href);
+                ConsoleUtils.PrintStep("Id", response.Value.Items[0].Id.ToString());
+                ConsoleUtils.PrintStep("Status", response.Value.Items[0].Status);
+                ConsoleUtils.PrintStep("Tracking number", response.Value.Items[0].TrackingNumber ?? "null");
+                ConsoleUtils.PrintStep("Service", response.Value.Items[0].Service);
+                ConsoleUtils.PrintStep("Reference", response.Value.Items[0].Reference ?? "null");
+                ConsoleUtils.PrintStep("Comments", response.Value.Items[0].Comments ?? "null");
+                ConsoleUtils.PrintStep("Mpk", response.Value.Items[0].Mpk ?? "null");
+                System.Console.WriteLine();
+                ConsoleUtils.PrintOk("Parcel downloaded successfully.");
+            }
+            else
+            {
+                ConsoleUtils.PrintError("Shipment was not found.");
+            }
         }
         else
         {

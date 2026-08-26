@@ -105,7 +105,7 @@ public class CreateParcelAction : IAction
         if (response.IsSuccess)
         {
             ConsoleUtils.PrintSectionLine("Response");
-            ConsoleUtils.PrintStep("Parcel ID", response.Value.Id.ToString());
+            ConsoleUtils.PrintStep("Parcel Id", response.Value.Id.ToString());
             System.Console.WriteLine();
             ConsoleUtils.PrintOk("Parcel created successfully.");
         }

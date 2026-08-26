@@ -8,20 +8,42 @@ public class InPostConsoleUtils
 {
     public static string? ReadShipmentId()
     {
-        while (true)
-        {
-            System.Console.ForegroundColor = ConsoleColor.DarkGray;
-            System.Console.Write("  Shipment ID: ");
-            System.Console.ResetColor();
+        System.Console.ForegroundColor = ConsoleColor.DarkGray;
+        System.Console.Write("  Shipment Id: ");
+        System.Console.ResetColor();
 
-            var input = System.Console.ReadLine()?.Trim();
-            System.Console.WriteLine();
+        var input = System.Console.ReadLine()?.Trim();
+        System.Console.WriteLine();
 
-            if (!string.IsNullOrEmpty(input))
-                return input;
+        if (!string.IsNullOrEmpty(input))
+            return input;
 
-            ConsoleUtils.PrintError("Shipment ID cannot be empty. Try again or press Ctrl+C to cancel.");
-            System.Console.WriteLine();
-        }
+        ConsoleUtils.PrintError("Shipment Id cannot be empty.");
+        System.Console.WriteLine();
+
+        return null;
+    }
+
+    public static (string Page, string PerPage)? ReadPageDetails()
+    {
+        System.Console.ForegroundColor = ConsoleColor.DarkGray;
+        System.Console.Write("  Page: ");
+
+        var page = System.Console.ReadLine()?.Trim();
+        System.Console.WriteLine();
+
+        System.Console.Write("  Per Page: ");
+        System.Console.ResetColor();
+
+        var perPage = System.Console.ReadLine()?.Trim();
+        System.Console.WriteLine();
+
+        if (!string.IsNullOrEmpty(page) && !string.IsNullOrEmpty(perPage))
+            return (page, perPage);
+
+        ConsoleUtils.PrintError("Page and Per Page cannot be empty. Try again or press Ctrl+C to cancel.");
+        System.Console.WriteLine();
+
+        return null;
     }
 }
