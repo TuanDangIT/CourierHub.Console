@@ -1,4 +1,4 @@
-﻿using CourierHub.Console.InPost.Parcels;
+﻿using CourierHub.Console.InPost.Shipments;
 using CourierHub.Console.Shared;
 using CourierHub.Console.Utils;
 using CourierHub.Core.Http;
@@ -18,14 +18,13 @@ public class InPostMenu : IMenu
         while (true)
         {
             ConsoleUtils.PrintMenuHeader("InPost › Select category");
-            ConsoleUtils.PrintMenuItem("1", "Parcels");
-            ConsoleUtils.PrintMenuItem("2", "Shipments", "coming soon");
-            ConsoleUtils.PrintMenuItem("3", "Points", "coming soon");
+            ConsoleUtils.PrintMenuItem("1", "Shipments");
+            ConsoleUtils.PrintMenuItem("2", "Points", "coming soon");
             ConsoleUtils.PrintMenuItem("0", "Back");
 
             switch (ConsoleUtils.ReadChoice())
             {
-                case "1": await InPostParcelsMenu.RunMenuAsync(inPostCourierProvider); break;
+                case "1": await InPostShipmentsMenu.RunMenuAsync(inPostCourierProvider); break;
                 case "2":
                 case "3": ConsoleUtils.PrintComingSoon(); break;
                 case "0": return;

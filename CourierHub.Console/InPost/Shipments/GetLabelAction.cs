@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace CourierHub.Console.InPost.Parcels;
+namespace CourierHub.Console.InPost.Shipments;
 
 public class GetLabelAction : IAction
 {

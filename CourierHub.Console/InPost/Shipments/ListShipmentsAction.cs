@@ -6,9 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace CourierHub.Console.InPost.Parcels;
+namespace CourierHub.Console.InPost.Shipments;
 
-public class ListParcelsAction : IAction
+public class ListShipmentsAction : IAction
 {
     public static async Task RunActionAsync(InPostCourierProvider provider)
     {
