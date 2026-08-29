@@ -24,12 +24,12 @@ public class GetLabelAction : IAction
 
         ConsoleUtils.PrintSectionLine("Request payload");
         ConsoleUtils.PrintStep("Provider", "InPost (sandbox)");
-        ConsoleUtils.PrintStep("Shipment ID", request.ShipmentId);
+        ConsoleUtils.PrintStep("Shipment Id", request.ShipmentId);
         System.Console.WriteLine();
 
         ConsoleUtils.PrintSectionLine("Sending request");
 
-        var response = await provider.Parcels.GetLabelAsync(request);
+        var response = await provider.Shipments.GetLabelAsync(request);
 
         System.Console.WriteLine();
 

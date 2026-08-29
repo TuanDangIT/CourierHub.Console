@@ -14,7 +14,7 @@ public class CreateParcelAction : IAction
 {
     public static async Task RunActionAsync(InPostCourierProvider provider)
     {
-        var request = new CreateParcelRequest
+        var request = new CreateShipmentRequest
         {
             Sender = new Peer
             {
@@ -98,16 +98,16 @@ public class CreateParcelAction : IAction
 
         ConsoleUtils.PrintSectionLine("Sending request");
 
-        var response = await provider.Parcels.CreateParcelAsync(request);
+        var response = await provider.Shipments.CreateShipmentAsync(request);
 
         System.Console.WriteLine();
 
         if (response.IsSuccess)
         {
             ConsoleUtils.PrintSectionLine("Response");
-            ConsoleUtils.PrintStep("Parcel Id", response.Value.Id.ToString());
+            ConsoleUtils.PrintStep("Shipment Id", response.Value.Id.ToString());
             System.Console.WriteLine();
-            ConsoleUtils.PrintOk("Parcel created successfully.");
+            ConsoleUtils.PrintOk("Shipment created successfully.");
         }
         else
         {

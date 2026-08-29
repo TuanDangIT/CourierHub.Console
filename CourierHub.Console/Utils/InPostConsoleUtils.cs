@@ -24,6 +24,42 @@ public class InPostConsoleUtils
         return null;
     }
 
+    public static string? ReadOfferId()
+    {
+        System.Console.ForegroundColor = ConsoleColor.DarkGray;
+        System.Console.Write("  Offer Id: ");
+        System.Console.ResetColor();
+
+        var input = System.Console.ReadLine()?.Trim();
+        System.Console.WriteLine();
+
+        if (!string.IsNullOrEmpty(input))
+            return input;
+
+        ConsoleUtils.PrintError("Offer Id cannot be empty.");
+        System.Console.WriteLine();
+
+        return null;
+    }
+
+    public static string? ReadParcelId()
+    {
+        System.Console.ForegroundColor = ConsoleColor.DarkGray;
+        System.Console.Write("  Parcel Id: ");
+        System.Console.ResetColor();
+
+        var input = System.Console.ReadLine()?.Trim();
+        System.Console.WriteLine();
+
+        if (!string.IsNullOrEmpty(input))
+            return input;
+
+        ConsoleUtils.PrintError("Parcel Id cannot be empty.");
+        System.Console.WriteLine();
+
+        return null;
+    }
+
     public static (string Page, string PerPage)? ReadPageDetails()
     {
         System.Console.ForegroundColor = ConsoleColor.DarkGray;

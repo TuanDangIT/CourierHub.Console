@@ -27,7 +27,7 @@ public class ListParcelsAction : IAction
             return;
         }
 
-        var request = new GetParcelsRequest()
+        var request = new GetShipmentsRequest()
         {
             Page = page,
             PerPage = perPage
@@ -41,7 +41,7 @@ public class ListParcelsAction : IAction
 
         ConsoleUtils.PrintSectionLine("Sending request");
 
-        var response = await provider.Parcels.GetParcelsAsync(request);
+        var response = await provider.Shipments.GetShipmentsAsync(request);
 
         if (response.IsSuccess)
         {
@@ -54,7 +54,7 @@ public class ListParcelsAction : IAction
 
             for (int i = 0; i < response.Value.Items.Count; ++i)
             {
-                ConsoleUtils.PrintSectionLine($"Parcel no. {i}");
+                ConsoleUtils.PrintSectionLine($"Shipment no. {i+1}");
 
                 var item = response.Value.Items[i];
 

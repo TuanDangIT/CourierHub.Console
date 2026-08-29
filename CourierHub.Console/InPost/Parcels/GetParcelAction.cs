@@ -21,7 +21,7 @@ public class GetParcelAction : IAction
             return;
         }
 
-        var request = new GetParcelsRequest()
+        var request = new GetShipmentsRequest()
         {
             Ids = [shipmentIdAsInt]
         };
@@ -33,7 +33,7 @@ public class GetParcelAction : IAction
 
         ConsoleUtils.PrintSectionLine("Sending request");
 
-        var response = await provider.Parcels.GetParcelsAsync(request);
+        var response = await provider.Shipments.GetShipmentsAsync(request);
 
         if (response.IsSuccess)
         {
@@ -45,9 +45,27 @@ public class GetParcelAction : IAction
                 ConsoleUtils.PrintStep("Status", response.Value.Items[0].Status);
                 ConsoleUtils.PrintStep("Tracking number", response.Value.Items[0].TrackingNumber ?? "null");
                 ConsoleUtils.PrintStep("Service", response.Value.Items[0].Service);
+                ConsoleUtils.PrintStep("Offer Id", response.Value.Items[0].SelectedOffer?.Id.ToString() ?? "null");
                 ConsoleUtils.PrintStep("Reference", response.Value.Items[0].Reference ?? "null");
                 ConsoleUtils.PrintStep("Comments", response.Value.Items[0].Comments ?? "null");
                 ConsoleUtils.PrintStep("Mpk", response.Value.Items[0].Mpk ?? "null");
+
+                for (int i = 0; i < response.Value.Items[0].Parcels.Count; i++)
+                {
+                    ConsoleUtils.PrintSectionLine($"Parcel no. {i+1}");
+
+                    var parcel = response.Value.Items[0].Parcels[i];
+
+                    ConsoleUtils.PrintStep("Id", parcel.IdentifyNumber);
+                    ConsoleUtils.PrintStep("Tracking number", parcel.TrackingNumber ?? "null");
+
+                    if (parcel.Dimensions is not null && parcel.Weight is not null)
+                        ConsoleUtils.PrintStep($"Parcel {i + 1}", $"Dimensions: {parcel.Dimensions.Length}x{parcel.Dimensions.Width}x{parcel.Dimensions.Height} {parcel.Dimensions.Unit}, Weight: {parcel.Weight.Amount} {parcel.Weight.Unit}");
+
+                    if (parcel.Template is not null)
+                        ConsoleUtils.PrintStep($"Parcel {i + 1}", $"Template: {parcel.Template}");
+                }
+
                 System.Console.WriteLine();
                 ConsoleUtils.PrintOk("Parcel downloaded successfully.");
             }

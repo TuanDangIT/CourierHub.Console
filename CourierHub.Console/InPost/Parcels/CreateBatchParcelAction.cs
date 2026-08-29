@@ -18,7 +18,7 @@ public class CreateBatchParcelAction : IAction
         {
             new BatchShipmentRequest()
             {
-                Id = "1",
+                Id = "shipment 1",
                 Sender = new Peer
                 {
                     Name = "Name1",
@@ -79,7 +79,7 @@ public class CreateBatchParcelAction : IAction
             },
             new BatchShipmentRequest()
             {
-                Id = "2",
+                Id = "shipment 2",
                 Sender = new Peer
                 {
                     Name = "Name2",
@@ -139,7 +139,7 @@ public class CreateBatchParcelAction : IAction
             }
         };
 
-        var request = new CreateParcelBatchRequest()
+        var request = new CreateShipmentBatchRequest()
         { 
             Shipments = shipments 
         };
@@ -152,7 +152,7 @@ public class CreateBatchParcelAction : IAction
 
         ConsoleUtils.PrintSectionLine("Sending request");
 
-        var response = await provider.Parcels.CreateParcelBatchAsync(request);
+        var response = await provider.Shipments.CreateShipmentBatchAsync(request);
 
         System.Console.WriteLine();
 
