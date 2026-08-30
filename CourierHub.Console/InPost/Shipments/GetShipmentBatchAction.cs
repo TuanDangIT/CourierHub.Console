@@ -12,23 +12,23 @@ public class GetShipmentBatchAction : IAction
 {
     public async static Task RunActionAsync(InPostCourierProvider provider)
     {
-        var parcelId = InPostConsoleUtils.ReadParcelId();
-        if (parcelId is null) return;
+        var batchId = InPostConsoleUtils.ReadBatchId();
+        if (batchId is null) return;
 
-        if (!int.TryParse(parcelId, out var parcelIdAsInt))
+        if (!int.TryParse(batchId, out var batchIdAsInt))
         {
-            ConsoleUtils.PrintError("Invalid parcel Id.");
+            ConsoleUtils.PrintError("Invalid batch Id.");
             return;
         }
 
         var request = new GetShipmentBatchRequest
         {
-            Id = parcelIdAsInt
+            Id = batchIdAsInt
         };
 
         ConsoleUtils.PrintSectionLine("Request payload");
         ConsoleUtils.PrintStep("Provider", "InPost (sandbox)");
-        ConsoleUtils.PrintStep("Parcel Id", parcelId);
+        ConsoleUtils.PrintStep("Batch Id", batchId);
         System.Console.WriteLine();
 
         ConsoleUtils.PrintSectionLine("Sending request");

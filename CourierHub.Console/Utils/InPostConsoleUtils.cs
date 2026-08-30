@@ -60,6 +60,24 @@ public class InPostConsoleUtils
         return null;
     }
 
+    public static string? ReadBatchId()
+    {
+        System.Console.ForegroundColor = ConsoleColor.DarkGray;
+        System.Console.Write("  Batch Id: ");
+        System.Console.ResetColor();
+
+        var input = System.Console.ReadLine()?.Trim();
+        System.Console.WriteLine();
+
+        if (!string.IsNullOrEmpty(input))
+            return input;
+
+        ConsoleUtils.PrintError("Batch Id cannot be empty.");
+        System.Console.WriteLine();
+
+        return null;
+    }
+
     public static (string Page, string PerPage)? ReadPageDetails()
     {
         System.Console.ForegroundColor = ConsoleColor.DarkGray;
